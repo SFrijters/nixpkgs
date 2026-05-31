@@ -35,13 +35,15 @@ stdenv'.mkDerivation (finalAttrs: {
       ps.setuptools
     ]))
     makeShellWrapper
+    python.pkgs.qt6.qtbase
   ];
 
   buildInputs = [
     llvmPackages.llvm
     llvmPackages.libclang
-    python.pkgs.qt6.qtbase
   ];
+
+  strictDeps = true;
 
   cmakeFlags = [
     "-Dis_pyside6_superproject_build=1"
@@ -61,6 +63,8 @@ stdenv'.mkDerivation (finalAttrs: {
   '';
 
   setupHook = ./shiboken6-hook.sh;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Generator for the pyside6 Qt bindings - tools";
